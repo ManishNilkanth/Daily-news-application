@@ -1,25 +1,48 @@
-import logo from './logo.svg';
-import './App.css';
 
-function App() {
-  return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
+import { Component } from "react";
+import Navbar from "./components/Navbar";
+import News from "./components/News";
+import { Routes, Route } from "react-router-dom";
+import Loading from "./components/Loading";
+import About from "./components/About";
+
+class App extends Component {
+    constructor() {
+        super();
+
+        this.state = {
+            searchQuery: "India"
+        };
+    }
+
+    setSearchQuery = (query) => {
+        this.setState({ searchQuery: query });
+    };
+
+    render() {
+        return (
+            <div>
+                <Navbar
+                    searchQuery={this.state.searchQuery}
+                    setSearchQuery={this.setSearchQuery}
+                />
+                <Routes>
+                    <Route
+                        path="/"
+                        element={
+                            <News searchQuery={this.state.searchQuery} />
+                        }
+                    />
+                    <Route
+                    path="/about"
+                    element={
+                      <About/>
+                    }
+                    />
+                </Routes>
+            </div>
+        );
+    }
 }
 
 export default App;
