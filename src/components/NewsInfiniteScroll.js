@@ -31,17 +31,19 @@ export default class NewsInfiniteScroll extends Component {
                 newsData: [],
                 hasMoreItems:true
             })
+            this.props.setLoadingBarProgress(0);
             this.fetchData();
             document.title = `${this.props.searchQuery} - Daily News`;
         }
         else if(prevState.page !== this.state.page)
         {
+            this.props.setLoadingBarProgress(0);
             this.fetchData();
         }
     }
 
     fetchData = async () => {
-
+        this.props.setLoadingBarProgress(10);
         const apiKey = process.env.REACT_APP_NEWS_API_KEY;
         const query = this.props.searchQuery ?? "world";
 
@@ -57,18 +59,20 @@ export default class NewsInfiniteScroll extends Component {
         });
 
         try {
+            this.props.setLoadingBarProgress(30);
             const response = await fetch(url);
             if (!response.ok) {
                 throw new Error(`HTTP Error: ${response.status}`);
             }
-
+            this.props.setLoadingBarProgress(50);
             const jsonData = await response.json();
-
+            this.props.setLoadingBarProgress(100);
             this.setState({
                 newsData: this.state.newsData.concat(jsonData.articles) ?? [],
                 loading: false,
                 hasMoreItems: this.state.page * 12 < jsonData.totalResults
             });
+            
 
         } catch (error) {
             console.error("News fetching error:", error);
