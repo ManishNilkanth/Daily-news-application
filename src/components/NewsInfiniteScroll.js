@@ -3,7 +3,7 @@ import { Component } from "react";
 import NewsItems from "./NewsItems";
 import Loading from "./Loading";
 import InfiniteScroll from "react-infinite-scroll-component";
-
+//class based componenet
 export default class NewsInfiniteScroll extends Component {
 
     constructor(props) {
