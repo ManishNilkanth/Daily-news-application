@@ -1,10 +1,9 @@
 
 import { Component } from "react";
 import Navbar from "./components/Navbar";
-import News from "./components/News";
 import { Routes, Route } from "react-router-dom";
-import Loading from "./components/Loading";
 import About from "./components/About";
+import NewsInfiniteScroll from "./components/NewsInfiniteScroll";
 
 class App extends Component {
     constructor() {
@@ -30,7 +29,7 @@ class App extends Component {
                     <Route
                         path="/"
                         element={
-                            <News searchQuery={this.state.searchQuery} />
+                            <NewsInfiniteScroll searchQuery={this.state.searchQuery} />
                         }
                     />
                     <Route

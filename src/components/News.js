@@ -1,5 +1,5 @@
 
-import React, { Component } from "react";
+import { Component } from "react";
 import NewsItems from "./NewsItems";
 import demoData from "../DemoData";
 import Loading from "./Loading";
